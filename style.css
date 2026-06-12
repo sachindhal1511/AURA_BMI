@@ -1,0 +1,622 @@
+/* Core Design System & Theme Variables */
+:root {
+    /* Fonts */
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Layout */
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 8px;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* BMI Status Colors */
+    --color-underweight: #eab308; /* Sophisticated Amber */
+    --color-normal: #10b981;      /* Emerald Green */
+    --color-overweight: #f97316;  /* Warm Orange */
+    --color-obese: #ef4444;       /* Rose Red */
+}
+
+/* Dark Theme (Default) */
+body.dark-theme {
+    --bg-primary: #090b11;
+    --bg-card: rgba(17, 22, 34, 0.65);
+    --bg-input: #121824;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --border-focus: rgba(59, 130, 246, 0.5);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    --accent-primary: #3b82f6;
+    --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    --shadow-main: 0 20px 50px rgba(0, 0, 0, 0.3);
+    --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    --glow-color: rgba(59, 130, 246, 0.12);
+    --glass-blur: blur(20px);
+}
+
+/* Light Theme */
+body.light-theme {
+    --bg-primary: #f8fafc;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --bg-input: #f1f5f9;
+    --border-color: rgba(15, 23, 42, 0.06);
+    --border-focus: rgba(37, 99, 235, 0.5);
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --accent-primary: #2563eb;
+    --accent-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+    --shadow-main: 0 20px 40px rgba(15, 23, 42, 0.06);
+    --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    --glow-color: rgba(37, 99, 235, 0.04);
+    --glass-blur: blur(20px);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 24px 16px;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Glowing background blob */
+.background-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--glow-color);
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+    transition: background var(--transition-normal);
+}
+
+/* Main Container Layout */
+.app-container {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    animation: fadeIn var(--transition-slow);
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent-gradient);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent-primary);
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.logo h1 span {
+    font-weight: 300;
+    color: var(--text-secondary);
+}
+
+/* Theme Switcher Button */
+.theme-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-main);
+    backdrop-filter: var(--glass-blur);
+}
+
+.theme-btn:hover {
+    transform: scale(1.05);
+    border-color: var(--text-secondary);
+}
+
+.theme-btn:active {
+    transform: scale(0.95);
+}
+
+body.dark-theme .moon-icon {
+    display: none;
+}
+
+body.light-theme .sun-icon {
+    display: none;
+}
+
+/* Grid layout for cards */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Styles */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-main);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+/* Unit Tab Selector */
+.unit-selector {
+    position: relative;
+    display: flex;
+    background: var(--bg-input);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-inner);
+}
+
+.unit-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 12px;
+    cursor: pointer;
+    z-index: 2;
+    transition: color var(--transition-normal);
+}
+
+.unit-tab.active {
+    color: var(--text-primary);
+}
+
+.active-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    /* Calculated width dynamically, or using CSS variables */
+    width: calc(50% - 4px);
+    background: var(--bg-card);
+    border-radius: calc(var(--radius-md) - 2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 1;
+    transition: transform var(--transition-normal);
+    border: 1px solid var(--border-color);
+}
+
+/* Move sliding pill active indicator */
+#btn-imperial.active ~ .active-indicator {
+    transform: translateX(100%);
+}
+
+/* Inputs Group */
+.inputs-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.input-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-header label {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Numeric Displays */
+.numeric-display {
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    transition: border-color var(--transition-fast);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--border-focus);
+}
+
+.input-wrapper input {
+    width: 55px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    padding-right: 4px;
+    /* Remove numeric spinner arrows */
+    -moz-appearance: textfield;
+}
+
+.input-wrapper input::-webkit-outer-spin-button,
+.input-wrapper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.unit-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.unit-label.sub {
+    margin-right: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Sliders */
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.custom-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-input);
+    outline: none;
+    transition: background var(--transition-fast);
+}
+
+/* Custom Slider Thumb - Webkit */
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    border: 2px solid var(--accent-primary);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+    background: var(--accent-primary);
+}
+
+/* Custom Slider Thumb - Firefox */
+.custom-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    border: 2px solid var(--accent-primary);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-slider::-moz-range-thumb:hover {
+    transform: scale(1.25);
+    background: var(--accent-primary);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Results Card Styles */
+.calculator-results {
+    background: linear-gradient(135deg, var(--bg-card), rgba(20, 24, 33, 0.35));
+    border-color: var(--border-color);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.results-header h2 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all var(--transition-normal);
+}
+
+/* Color definitions for badges and indicator dots */
+.status-badge.status-underweight {
+    background: rgba(234, 179, 8, 0.1);
+    color: var(--color-underweight);
+    border: 1px solid rgba(234, 179, 8, 0.25);
+}
+
+.status-badge.status-normal {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-normal);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.05);
+}
+
+.status-badge.status-overweight {
+    background: rgba(249, 115, 22, 0.1);
+    color: var(--color-overweight);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+}
+
+.status-badge.status-obese {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-obese);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.05);
+}
+
+.bmi-score-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px 0;
+}
+
+.bmi-score {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2px;
+    background: var(--text-primary);
+    -webkit-background-clip: text;
+    transition: color var(--transition-normal);
+}
+
+.bmi-expression {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Visual Gauge Styling */
+.gauge-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    padding-top: 28px;
+    margin: 10px 0;
+}
+
+.gauge-bar {
+    position: relative;
+    height: 8px;
+    display: flex;
+    border-radius: 4px;
+    overflow: visible; /* Need to show overflow for floating pin */
+    background: var(--bg-input);
+}
+
+.gauge-segment {
+    height: 100%;
+}
+
+/* Width breakdown for standard ranges: 
+   Underweight (< 18.5) -> Approx 20%
+   Normal (18.5 - 24.9) -> Approx 35%
+   Overweight (25.0 - 29.9) -> Approx 25%
+   Obese (>= 30.0) -> Approx 20%
+*/
+.gauge-segment.underweight {
+    width: 25%;
+    background: var(--color-underweight);
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.gauge-segment.normal {
+    width: 35%;
+    background: var(--color-normal);
+}
+
+.gauge-segment.overweight {
+    width: 20%;
+    background: var(--color-overweight);
+}
+
+.gauge-segment.obese {
+    width: 20%;
+    background: var(--color-obese);
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* Pointer Indicator */
+.gauge-pointer {
+    position: absolute;
+    top: -22px;
+    left: 45%; /* Dynamically calculated by JS */
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    transition: left var(--transition-normal);
+}
+
+.pointer-arrow {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid var(--text-primary);
+    margin-top: 4px;
+}
+
+.pointer-value {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Gauge scale ticks */
+.gauge-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 0 4px;
+}
+
+/* Recommendation Insight Card */
+.insights-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-inner);
+    transition: all var(--transition-normal);
+}
+
+.insight-icon {
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.insight-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.insight-range-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.insight-range-text strong {
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+
+.insight-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Footer Section */
+.app-footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding: 0 20px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraBMI — Clean & Minimal BMI Calculator</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Calculate your Body Mass Index (BMI) instantly with AuraBMI. Enjoy a premium, minimal UI featuring dual unit modes, live visual feedback, and personalized health recommendations.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-dot"></span>
+                <h1>Aura<span>BMI</span></h1>
+            </div>
+            <button id="theme-toggle" aria-label="Toggle Theme" class="theme-btn">
+                <!-- Sun Icon (shown in dark theme) -->
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <!-- Moon Icon (shown in light theme) -->
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <div class="calculator-grid">
+            
+            <!-- Left Side: Inputs -->
+            <section class="card calculator-inputs">
+                <!-- Unit Switcher -->
+                <div class="unit-selector">
+                    <button id="btn-metric" class="unit-tab active" data-unit="metric">Metric</button>
+                    <button id="btn-imperial" class="unit-tab" data-unit="imperial">Imperial</button>
+                    <div class="active-indicator"></div>
+                </div>
+
+                <!-- Input Fields Group -->
+                <div class="inputs-group">
+                    <!-- Height Input Container -->
+                    <div class="input-card" id="height-card">
+                        <div class="input-header">
+                            <label for="height-slider">Height</label>
+                            <div class="numeric-display">
+                                <!-- Metric height display -->
+                                <div id="metric-height-input-wrapper" class="input-wrapper">
+                                    <input type="number" id="height-num" min="100" max="220" value="175">
+                                    <span class="unit-label">cm</span>
+                                </div>
+                                <!-- Imperial height display -->
+                                <div id="imperial-height-input-wrapper" class="input-wrapper hidden">
+                                    <input type="number" id="height-ft" min="3" max="8" value="5">
+                                    <span class="unit-label sub">ft</span>
+                                    <input type="number" id="height-in" min="0" max="11" value="9">
+                                    <span class="unit-label">in</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Height Slider (Always single slider behind the scenes, synced) -->
+                        <div class="slider-container">
+                            <input type="range" id="height-slider" min="100" max="220" value="175" class="custom-slider">
+                            <div class="slider-labels">
+                                <span id="height-slider-min">100 cm</span>
+                                <span id="height-slider-max">220 cm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weight Input Container -->
+                    <div class="input-card" id="weight-card">
+                        <div class="input-header">
+                            <label for="weight-slider">Weight</label>
+                            <div class="numeric-display">
+                                <div class="input-wrapper">
+                                    <input type="number" id="weight-num" min="30" max="180" value="70">
+                                    <span id="weight-unit-label" class="unit-label">kg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weight Slider -->
+                        <div class="slider-container">
+                            <input type="range" id="weight-slider" min="30" max="180" value="70" class="custom-slider">
+                            <div class="slider-labels">
+                                <span id="weight-slider-min">30 kg</span>
+                                <span id="weight-slider-max">180 kg</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Results & Visualizer -->
+            <section class="card calculator-results">
+                <div class="results-header">
+                    <h2>Your BMI</h2>
+                    <span id="bmi-status" class="status-badge status-normal">Normal</span>
+                </div>
+
+                <div class="bmi-score-container">
+                    <div class="bmi-score" id="bmi-val">22.9</div>
+                    <div class="bmi-expression">Healthy Weight</div>
+                </div>
+
+                <!-- Visual BMI Gauge -->
+                <div class="gauge-container">
+                    <div class="gauge-bar">
+                        <div class="gauge-segment underweight" title="Underweight (<18.5)"></div>
+                        <div class="gauge-segment normal" title="Normal (18.5 - 24.9)"></div>
+                        <div class="gauge-segment overweight" title="Overweight (25 - 29.9)"></div>
+                        <div class="gauge-segment obese" title="Obese (>=30)"></div>
+                        
+                        <!-- Floating Pointer -->
+                        <div class="gauge-pointer" id="gauge-pointer">
+                            <div class="pointer-arrow"></div>
+                            <div class="pointer-value" id="pointer-value">22.9</div>
+                        </div>
+                    </div>
+                    <div class="gauge-scale">
+                        <span>15.0</span>
+                        <span>18.5</span>
+                        <span>25.0</span>
+                        <span>30.0</span>
+                        <span>40.0</span>
+                    </div>
+                </div>
+
+                <!-- Personalized Recommendation Card -->
+                <div class="insights-card">
+                    <div class="insight-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    </div>
+                    <div class="insight-details">
+                        <p class="insight-range-text">Your ideal weight range is <strong id="ideal-range">56.7 – 76.6 kg</strong>.</p>
+                        <p id="insight-suggestion" class="insight-desc">You are in a healthy weight range! Maintaining a healthy weight reduces the risk of heart disease, diabetes, and other health issues.</p>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>AuraBMI calculates Body Mass Index to help understand weight classification. It is not a substitute for professional medical advice.</p>
+        </footer>
+    </main>
+
+    <!-- Main JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
